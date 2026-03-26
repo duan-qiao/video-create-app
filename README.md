@@ -1,73 +1,102 @@
-# React + TypeScript + Vite
+# video-create-app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+一个用于后续业务开发的前端脚手架项目，当前基于 `Vite + React + TypeScript + Tailwind CSS + Ant Design`。
 
-Currently, two official plugins are available:
+项目已经完成以下基础接入：
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- `Vite` 作为开发与构建工具
+- `React 19` + `TypeScript`
+- `Tailwind CSS 4`
+- `Ant Design 6`
+- `ConfigProvider` 主题配置
 
-## React Compiler
+## 启动项目
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+安装依赖：
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+启动开发环境：
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm dev
 ```
+
+生产构建：
+
+```bash
+pnpm build
+```
+
+本地预览构建产物：
+
+```bash
+pnpm preview
+```
+
+代码检查：
+
+```bash
+pnpm lint
+```
+
+## 技术栈
+
+- `vite`
+- `react`
+- `typescript`
+- `tailwindcss`
+- `antd`
+- `@ant-design/icons`
+
+## 当前项目结构
+
+```text
+video-create-app
+├─ public/            静态资源目录
+├─ src/
+│  ├─ assets/         本地素材
+│  ├─ App.tsx         首页示例
+│  ├─ index.css       全局样式与 Tailwind 入口
+│  └─ main.tsx        React 挂载与 Ant Design ConfigProvider
+├─ index.html
+├─ vite.config.ts
+├─ tsconfig.json
+└─ eslint.config.js
+```
+
+## 约定说明
+
+### 1. UI 组织方式
+
+- Tailwind 负责页面布局、间距、响应式与快速样式编排
+- Ant Design 负责通用组件、主题体系和基础交互
+- 尽量优先使用 antd 的 token 和组件能力，不建议直接覆盖大量 `.ant-*` 样式
+
+### 2. 静态资源
+
+- `public/` 下的文件会按根路径直接访问
+- 例如 `public/favicon.svg` 的访问路径是 `/favicon.svg`
+
+### 3. 作为脚手架的建议
+
+你可以直接在这个项目基础上继续补充：
+
+- 路由，例如 `react-router`
+- 请求封装，例如 `fetch` / `axios`
+- 状态管理，例如 `zustand`
+- 页面模块目录，例如 `src/pages`、`src/components`、`src/services`
+- 主题扩展与设计 token
+
+## 当前首页的定位
+
+首页现在是一个极简示例页，目的不是承载业务功能，而是确认以下内容已经接通：
+
+- React 页面正常渲染
+- Tailwind 类名正常生效
+- Ant Design 组件可以直接使用
+- `ConfigProvider` 主题配置已生效
+
+后续你可以直接把 [src/App.tsx](/Users/xiaotian/Work/code/my/video-create-app/src/App.tsx) 替换为业务首页，或者进一步拆分为路由结构。
